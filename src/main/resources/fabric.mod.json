@@ -11,14 +11,12 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "io.ahiltheCool.abyssmaldepths.abyssmaldepths.Main"
     ]
   },
   "mixins": [
     "abyssmaldepths.mixins.json"
   ],
   "depends": {
-    "minecraft": "~26.2",
     "fabric-api": "*"
   }
 }

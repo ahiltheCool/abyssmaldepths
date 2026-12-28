@@ -3,7 +3,6 @@ plugins {
 }
 
 version = project.mod_version
-group = "io.ahiltheCool.abyssmaldepths"
 
 loom {
 	decompilerOptions.named("vineflower") {

@@ -1,0 +1,136 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:item/generated",
+
+	"textures": {
+		"0": "abyssmaldepths:item/glow_crystal",
+		"particle": "abyssmaldepths:item/glow_crystal"
+	},
+	"elements": [
+		{
+			"from": [7, 0, 6],
+			"to": [8, 1, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, -2, 3]},
+			"faces": {
+				"north": {"uv": [7, 6.5, 7.5, 7], "texture": "#0"},
+				"east": {"uv": [6.5, 4, 8.5, 4.5], "texture": "#0"},
+				"south": {"uv": [7, 7, 7.5, 7.5], "texture": "#0"},
+				"west": {"uv": [6.5, 4.5, 8.5, 5], "texture": "#0"},
+				"up": {"uv": [4, 7, 4.5, 9], "texture": "#0"},
+				"down": {"uv": [4.5, 7, 5, 9], "texture": "#0"}
+			}
+		},
+		{
+			"from": [7, 1, 5],
+			"to": [8, 11, 11],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 1, 5]},
+			"faces": {
+				"north": {"uv": [6, 0, 6.5, 5], "texture": "#0"},
+				"east": {"uv": [0, 0, 3, 5], "texture": "#0"},
+				"south": {"uv": [0, 6.5, 0.5, 11.5], "texture": "#0"},
+				"west": {"uv": [3, 0, 6, 5], "texture": "#0"},
+				"up": {"uv": [1, 6.5, 1.5, 9.5], "texture": "#0"},
+				"down": {"uv": [1.5, 6.5, 2, 9.5], "texture": "#0"}
+			}
+		},
+		{
+			"from": [7, 11, 6],
+			"to": [8, 14, 13],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 11, 6]},
+			"faces": {
+				"north": {"uv": [5, 7, 5.5, 8.5], "texture": "#0"},
+				"east": {"uv": [0, 5, 3.5, 6.5], "texture": "#0"},
+				"south": {"uv": [7, 5, 7.5, 6.5], "texture": "#0"},
+				"west": {"uv": [3.5, 5, 7, 6.5], "texture": "#0"},
+				"up": {"uv": [6.5, 0, 7, 3.5], "texture": "#0"},
+				"down": {"uv": [0.5, 6.5, 1, 10], "texture": "#0"}
+			}
+		},
+		{
+			"from": [7, 5, 11],
+			"to": [8, 11, 12],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 5, 5]},
+			"faces": {
+				"north": {"uv": [2, 6.5, 2.5, 9.5], "texture": "#0"},
+				"east": {"uv": [2.5, 6.5, 3, 9.5], "texture": "#0"},
+				"south": {"uv": [3, 6.5, 3.5, 9.5], "texture": "#0"},
+				"west": {"uv": [3.5, 6.5, 4, 9.5], "texture": "#0"},
+				"up": {"uv": [7.5, 0, 8, 0.5], "texture": "#0"},
+				"down": {"uv": [7.5, 0.5, 8, 1], "texture": "#0"}
+			}
+		},
+		{
+			"from": [7, 14, 8],
+			"to": [8, 15, 13],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 12, 6]},
+			"faces": {
+				"north": {"uv": [7.5, 1, 8, 1.5], "texture": "#0"},
+				"east": {"uv": [6.5, 3.5, 9, 4], "texture": "#0"},
+				"south": {"uv": [7.5, 1.5, 8, 2], "texture": "#0"},
+				"west": {"uv": [4, 6.5, 6.5, 7], "texture": "#0"},
+				"up": {"uv": [6.5, 6.5, 7, 9], "texture": "#0"},
+				"down": {"uv": [7, 0, 7.5, 2.5], "texture": "#0"}
+			}
+		},
+		{
+			"from": [7, 15, 9],
+			"to": [8, 16, 12],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 13, 6]},
+			"faces": {
+				"north": {"uv": [7.5, 2, 8, 2.5], "texture": "#0"},
+				"east": {"uv": [7, 2.5, 8.5, 3], "texture": "#0"},
+				"south": {"uv": [7.5, 5, 8, 5.5], "texture": "#0"},
+				"west": {"uv": [7, 3, 8.5, 3.5], "texture": "#0"},
+				"up": {"uv": [5.5, 7, 6, 8.5], "texture": "#0"},
+				"down": {"uv": [6, 7, 6.5, 8.5], "texture": "#0"}
+			}
+		}
+	],
+	"display": {
+		"gui": {
+			"rotation": [30, 225, 0],
+			"translation": [0, -0.5, 0],
+			"scale": [1, 1, 1]
+		},
+		"ground": {
+			"rotation": [0, 0, 0],
+			"translation": [0, 1, 5],
+			"scale": [0.65, 0.65, 0.65]
+		},
+		"fixed": {
+			"rotation": [0, 0, 0],
+			"translation": [0, 0, 5],
+			"scale": [0.8, 0.8, 0.8]
+		},
+		"thirdperson_righthand": {
+			"rotation": [0, 0, 0],
+			"translation": [0, 2, 5],
+			"scale": [0.85, 0.85, 0.85]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [0, 0, 0],
+			"translation": [0, 2, 5],
+			"scale": [0.85, 0.85, 0.85]
+		},
+		"firstperson_righthand": {
+			"rotation": [0, -90, 25],
+			"translation": [0.2, 1.5, 5],
+			"scale": [0.8, 0.8, 0.8]
+		},
+		"firstperson_lefthand": {
+			"rotation": [0, -90, 25],
+			"translation": [0.2, 1.5, 5],
+			"scale": [0.8, 0.8, 0.8]
+		}
+	},
+	"groups": [
+		{
+			"name": "group",
+			"origin": [7, -2, 3],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1, 2, 3, 4, 5]
+		}
+	]
+}

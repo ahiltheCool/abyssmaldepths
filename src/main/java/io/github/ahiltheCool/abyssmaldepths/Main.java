@@ -17,6 +17,8 @@ public class Main implements ModInitializer {
 				.register((creativeTab) -> creativeTab.accept(ModItems.guardian_Spike));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS)
 				.register((creativeTab) -> creativeTab.accept(ModItems.glow_Torch));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS)
+				.register((creativeTab) -> creativeTab.accept(ModItems.glow_Crystal));
 
 
 	}

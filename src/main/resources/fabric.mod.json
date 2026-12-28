@@ -18,7 +18,7 @@
     "abyssmaldepths.mixins.json"
   ],
   "depends": {
-    "minecraft": "~26.2",
+    "minecraft": "~26.1.1",
     "fabric-api": "*"
   }
 }

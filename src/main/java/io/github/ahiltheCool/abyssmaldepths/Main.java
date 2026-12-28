@@ -13,6 +13,11 @@ public class Main implements ModInitializer {
 				.register((creativeTab) -> creativeTab.accept(ModItems.elder_Spike));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS)
 				.register((creativeTab) -> creativeTab.accept(ModItems.elder_Helm));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS)
+				.register((creativeTab) -> creativeTab.accept(ModItems.guardian_Spike));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS)
+				.register((creativeTab) -> creativeTab.accept(ModItems.glow_Torch));
+
 
 	}
 

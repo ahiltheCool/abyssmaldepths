@@ -14,10 +14,18 @@ public class ModEntityClient implements ClientModInitializer {
                 Swordfish.LAYER_LOCATION,
                 Swordfish::createBodyLayer
         );
+        ModelLayerRegistry.registerModelLayer(
+                Shark.LAYER_LOCATION,
+                Shark::createBodyLayer
+        );
 
         EntityRenderers.register(
                 ModEntityTypes.SWORDFISH,
                 SwordfishRenderer::new
+        );
+        EntityRenderers.register(
+                ModEntityTypes.SHARK,
+                SharkRenderer::new
         );
     }
 }

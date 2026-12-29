@@ -1,3 +1,4 @@
+
 package io.github.ahiltheCool.abyssmaldepths;
 
 import net.minecraft.client.model.EntityModel;
@@ -43,7 +44,7 @@ public class Swordfish extends EntityModel<EntityRenderState> {
 						.texOffs(0, 40).addBox(-1.0F, -2.0F, 1.0F, 1.0F, 1.0F, 11.0F)
 						.texOffs(40, 0).addBox(-1.0F, -3.0F, 3.0F, 1.0F, 1.0F, 11.0F)
 						.texOffs(24, 45).addBox(-1.0F, -4.0F, 4.0F, 1.0F, 1.0F, 11.0F),
-				PartPose.offset(-5.0F, 15.0F, -6.0F));
+				PartPose.offset(0.0F, 15.0F, -6.0F));
 
 		partdefinition.addOrReplaceChild("body",
 				CubeListBuilder.create()
@@ -51,7 +52,7 @@ public class Swordfish extends EntityModel<EntityRenderState> {
 						.texOffs(0, 0).addBox(-4.0F, 0.0F, -2.0F, 7.0F, 6.0F, 13.0F)
 						.texOffs(0, 19).addBox(-2.0F, 1.0F, 11.0F, 3.0F, 5.0F, 16.0F)
 						.texOffs(38, 19).addBox(-1.0F, 3.0F, -19.0F, 1.0F, 1.0F, 12.0F),
-				PartPose.offset(-5.0F, 15.0F, -6.0F));
+				PartPose.offset(0.0F, 15.0F, -6.0F));
 
 		partdefinition.addOrReplaceChild("fins",
 				CubeListBuilder.create()
@@ -59,7 +60,7 @@ public class Swordfish extends EntityModel<EntityRenderState> {
 						.texOffs(24, 57).addBox(-1.0F, -4.0F, 4.0F, 1.0F, 1.0F, 11.0F)
 						.texOffs(48, 57).addBox(-1.0F, -3.0F, 3.0F, 1.0F, 1.0F, 11.0F)
 						.texOffs(0, 64).addBox(-1.0F, -2.0F, 2.0F, 1.0F, 1.0F, 11.0F),
-				PartPose.offset(-1.0F, 21.0F, -7.0F));
+				PartPose.offset(0.0F, 21.0F, -7.0F));
 
 		partdefinition.addOrReplaceChild("fins2",
 				CubeListBuilder.create()
@@ -67,11 +68,11 @@ public class Swordfish extends EntityModel<EntityRenderState> {
 						.texOffs(64, 12).addBox(-1.0F, -4.0F, 4.0F, 1.0F, 1.0F, 11.0F)
 						.texOffs(64, 24).addBox(-1.0F, -3.0F, 3.0F, 1.0F, 1.0F, 11.0F)
 						.texOffs(24, 69).addBox(-1.0F, -2.0F, 2.0F, 1.0F, 1.0F, 11.0F),
-				PartPose.offset(-9.0F, 21.0F, -7.0F));
+				PartPose.offset(0.0F, 21.0F, -7.0F));
 
 		PartDefinition back = partdefinition.addOrReplaceChild("back",
 				CubeListBuilder.create(),
-				PartPose.offset(7.0F, 24.0F, 27.0F));
+				PartPose.offset(0.0F, 24.0F, 27.0F));
 
 		back.addOrReplaceChild("cube_r1",
 				CubeListBuilder.create()

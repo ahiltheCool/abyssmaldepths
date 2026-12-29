@@ -17,7 +17,11 @@ public class ModEntityTypes {
                     Registries.ENTITY_TYPE,
                     Identifier.fromNamespaceAndPath(Main.MOD_ID, "swordfish")
             );
-
+    private static final ResourceKey<EntityType<?>> SHARK_KEY =
+            ResourceKey.create(
+                    Registries.ENTITY_TYPE,
+                    Identifier.fromNamespaceAndPath(Main.MOD_ID, "shark")
+            );
     public static final EntityType<SwordfishEntity> SWORDFISH =
             Registry.register(
                     BuiltInRegistries.ENTITY_TYPE,
@@ -26,14 +30,28 @@ public class ModEntityTypes {
                                     SwordfishEntity::new,
                                     MobCategory.WATER_CREATURE
                             )
-                            .sized(1.4F, 0.8F)
+                            .sized(0.7F, 0.8F)
                             .build(SWORDFISH_KEY)
             );
-
+    public static final EntityType<SharkEntity> SHARK =
+            Registry.register(
+                    BuiltInRegistries.ENTITY_TYPE,
+                    SHARK_KEY,
+                    EntityType.Builder.of(
+                                    SharkEntity::new,
+                                    MobCategory.WATER_CREATURE
+                            )
+                            .sized(2.0F, 2.0F)
+                            .build(SHARK_KEY)
+            );
     public static void initialize() {
         FabricDefaultAttributeRegistry.register(
                 SWORDFISH,
                 SwordfishEntity.createAttributes().build()
+        );
+        FabricDefaultAttributeRegistry.register(
+                SHARK,
+                SharkEntity.createAttributes().build()
         );
     }
 }

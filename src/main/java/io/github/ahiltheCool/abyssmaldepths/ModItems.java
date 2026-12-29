@@ -64,9 +64,35 @@ public class ModItems {
                 );
         return new Item.Properties().humanoidArmor(SHARKBONE_MATERIAL, type).attributes(attrs);
     }
+    public static final ResourceKey<EquipmentAsset> ELDER_HELM_ASSET =
+            ResourceKey.create(
+                    EquipmentAssets.ROOT_ID,
+                    Identifier.fromNamespaceAndPath("abyssmaldepths", "elder_guardian_helmet")
+            );
 
+    public static final ArmorMaterial ELDER_HELM_MATERIAL =
+            new ArmorMaterial(
+                    33,
+                    Map.of(
+                            ArmorType.HELMET, 3
+                    ),
+                    10,
+                    SoundEvents.ARMOR_EQUIP_DIAMOND,
+                    2.0F,
+                    0.0F,
+                    ItemTags.REPAIRS_DIAMOND_ARMOR,
+                    ELDER_HELM_ASSET
+            );
+
+    public static final Item elder_helm = register(
+            "elder_helm",
+            ElderGuardianHelmetItem::new,
+            new Item.Properties()
+                    .humanoidArmor(ELDER_HELM_MATERIAL, ArmorType.HELMET)
+                    .attributes(ELDER_HELM_MATERIAL.createAttributes(ArmorType.HELMET))
+    );
     public static final Item elder_spike = register("elder_spike", Item::new, new Item.Properties());
-    public static final Item elder_helm = register("elder_helm", Item::new, new Item.Properties());
+
     public static final Item guardian_spike = register("guardian_spike", Item::new, new Item.Properties());
     public static final Item glow_crystal = register("glow_crystal", Item::new, new Item.Properties());
     public static final Item key = register("key", Item::new, new Item.Properties());

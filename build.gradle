@@ -2,6 +2,12 @@ plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 
+repositories {
+	maven {
+		url = "https://api.modrinth.com/maven"
+	}
+}
+
 version = project.mod_version
 group = "io.github.ahiltheCool"
 
@@ -27,9 +33,12 @@ repositories {
 
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
 	implementation "maven.modrinth:8BmcQJ2H:yUpAp23B"
+	implementation "maven.modrinth:onz2NN2n:H8Tfhy45"
 }
 
 processResources {
@@ -53,6 +62,6 @@ jar {
 	inputs.property "projectName", project.name
 
 	from("LICENSE") {
-		rename { "${it}_${project.name}"}
+		rename { "${it}_${project.name}" }
 	}
 }

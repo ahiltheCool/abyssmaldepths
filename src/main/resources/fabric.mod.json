@@ -14,7 +14,7 @@
       "io.github.ahiltheCool.abyssmaldepths.Main"
     ],
     "client": [
-      "io.github.ahiltheCool.abyssmaldepths.ModEntityClient"
+      "io.github.ahiltheCool.abyssmaldepths.ElderHelmetClient"
     ]
   },
   "mixins": [
@@ -22,6 +22,7 @@
   ],
   "depends": {
     "minecraft": "~26.1.1",
-    "fabric-api": "*"
+    "fabric-api": "*",
+    "armor_model_api": "*"
   }
 }

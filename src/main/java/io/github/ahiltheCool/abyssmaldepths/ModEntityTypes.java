@@ -44,6 +44,22 @@ public class ModEntityTypes {
                             .sized(2.0F, 2.0F)
                             .build(SHARK_KEY)
             );
+    private static final ResourceKey<EntityType<?>> ANGLERFISH_KEY =
+            ResourceKey.create(
+                    Registries.ENTITY_TYPE,
+                    Identifier.fromNamespaceAndPath(Main.MOD_ID, "anglerfish")
+            );
+    public static final EntityType<AnglerfishEntity> ANGLERFISH =
+            Registry.register(
+                    BuiltInRegistries.ENTITY_TYPE,
+                    ANGLERFISH_KEY,
+                    EntityType.Builder.of(
+                                    AnglerfishEntity::new,
+                                    MobCategory.WATER_CREATURE
+                            )
+                            .sized(1.3F, 1.3F)
+                            .build(ANGLERFISH_KEY)
+            );
     public static void initialize() {
         FabricDefaultAttributeRegistry.register(
                 SWORDFISH,
@@ -52,6 +68,10 @@ public class ModEntityTypes {
         FabricDefaultAttributeRegistry.register(
                 SHARK,
                 SharkEntity.createAttributes().build()
+        );
+        FabricDefaultAttributeRegistry.register(
+                ANGLERFISH,
+                AnglerfishEntity.createAttributes().build()
         );
     }
 }

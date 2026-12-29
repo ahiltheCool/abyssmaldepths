@@ -27,5 +27,14 @@ public class ModEntityClient implements ClientModInitializer {
                 ModEntityTypes.SHARK,
                 SharkRenderer::new
         );
+        ModelLayerRegistry.registerModelLayer(
+                Anglerfish.LAYER_LOCATION,
+                Anglerfish::createBodyLayer
+        );
+
+        EntityRenderers.register(
+                ModEntityTypes.ANGLERFISH,
+                AnglerfishRenderer::new
+        );
     }
 }

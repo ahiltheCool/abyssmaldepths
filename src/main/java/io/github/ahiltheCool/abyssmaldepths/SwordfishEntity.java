@@ -16,6 +16,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.entity.animal.fish.AbstractFish;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.fish.AbstractFish;
+import net.minecraft.world.damagesource.DamageSource;
 
 public class SwordfishEntity extends WaterAnimal {
 
@@ -40,26 +44,52 @@ public class SwordfishEntity extends WaterAnimal {
         navigation.setCanFloat(true);
         return navigation;
     }
+    @Override
+    public boolean killedEntity(
+            ServerLevel level,
+            LivingEntity victim,
+            DamageSource damageSource
+    ) {
+        boolean killed = super.killedEntity(level, victim, damageSource);
 
+        if (killed && victim instanceof AbstractFish) {
+            this.heal(5.0F);
+        }
+
+        return killed;
+    }
     @Override
     protected void registerGoals() {
         super.registerGoals();
 
+        // Attack whatever target has been selected
         this.goalSelector.addGoal(
                 1,
                 new MeleeAttackGoal(this, 1.2, true)
         );
 
+        // Swim randomly when not attacking
         this.goalSelector.addGoal(
                 2,
                 new RandomSwimmingGoal(this, 1.0, 40)
         );
 
+        // Players have highest targeting priority
         this.targetSelector.addGoal(
                 1,
                 new NearestAttackableTargetGoal<>(
                         this,
                         Player.class,
+                        true
+                )
+        );
+
+        // Hunt normal fish if no player is available
+        this.targetSelector.addGoal(
+                2,
+                new NearestAttackableTargetGoal<>(
+                        this,
+                        AbstractFish.class,
                         true
                 )
         );

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " E ",
+    "ECE",
+    " E "
+  ],
+  "key": {
+    "E": "abyssmaldepths:elder_spike",
+    "C": "minecraft:conduit"
+  },
+  "result": {
+    "id": "abyssmaldepths:key",
+    "count": 1
+  }
+}

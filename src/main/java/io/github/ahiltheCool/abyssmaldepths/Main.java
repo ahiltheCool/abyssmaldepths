@@ -13,6 +13,13 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.registries.Registries;
+import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 
 public class Main implements ModInitializer {
     public static final String MOD_ID = "abyssmaldepths";
@@ -27,6 +34,34 @@ public class Main implements ModInitializer {
     public void onInitialize() {
         ModItems.initialize();
         ModBlocks.initialize();
+        ResourceKey<LootTable> guardianLootTable = ResourceKey.create(
+                Registries.LOOT_TABLE,
+                Identifier.fromNamespaceAndPath("minecraft", "entities/guardian")
+        );
+
+        ResourceKey<LootTable> elderGuardianLootTable = ResourceKey.create(
+                Registries.LOOT_TABLE,
+                Identifier.fromNamespaceAndPath("minecraft", "entities/elder_guardian")
+        );
+
+        LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
+
+            if (source.isBuiltin() && guardianLootTable.equals(key)) {
+                LootPool.Builder pool = LootPool.lootPool()
+                        .add(LootItem.lootTableItem(ModItems.guardian_spike))
+                        .when(LootItemRandomChanceCondition.randomChance(0.33F));
+
+                tableBuilder.withPool(pool);
+            }
+
+            if (source.isBuiltin() && elderGuardianLootTable.equals(key)) {
+                LootPool.Builder pool = LootPool.lootPool()
+                        .add(LootItem.lootTableItem(ModItems.elder_spike))
+                        .when(LootItemRandomChanceCondition.randomChance(0.33F));
+
+                tableBuilder.withPool(pool);
+            }
+        });
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS)
                 .register(creativeTab -> {

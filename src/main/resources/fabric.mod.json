@@ -12,6 +12,9 @@
   "entrypoints": {
     "main": [
       "io.github.ahiltheCool.abyssmaldepths.Main"
+    ],
+    "client": [
+      "io.github.ahiltheCool.abyssmaldepths.ModEntityClient"
     ]
   },
   "mixins": [

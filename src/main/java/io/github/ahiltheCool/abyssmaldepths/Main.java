@@ -34,6 +34,7 @@ public class Main implements ModInitializer {
     public void onInitialize() {
         ModItems.initialize();
         ModBlocks.initialize();
+        ModEntityTypes.initialize();
         ResourceKey<LootTable> guardianLootTable = ResourceKey.create(
                 Registries.LOOT_TABLE,
                 Identifier.fromNamespaceAndPath("minecraft", "entities/guardian")

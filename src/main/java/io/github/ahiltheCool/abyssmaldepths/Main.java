@@ -69,6 +69,7 @@ public class Main implements ModInitializer {
                     creativeTab.accept(ModItems.guardian_spike);
                     creativeTab.accept(ModItems.glow_crystal);
                     creativeTab.accept(ModItems.key);
+                    creativeTab.accept(ModItems.shark_Bone);
                 });
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT)

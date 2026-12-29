@@ -1,6 +1,8 @@
 {
-  "item.abyssmaldepths.elder_spike": "Elder Spike"
-
-
+  "item.abyssmaldepths.elder_spike": "Elder Spike",
+  "item.abyssmaldepths.sharkbone_helmet": "Sharkbone Helmet",
+  "item.abyssmaldepths.sharkbone_chestplate": "Sharkbone Chestplate",
+  "item.abyssmaldepths.sharkbone_leggings": "Sharkbone Leggings",
+  "item.abyssmaldepths.sharkbone_boots": "Sharkbone Boots",
+  "effect.abyssmaldepths.sharks_curse": "Shark's Curse"
 }
-

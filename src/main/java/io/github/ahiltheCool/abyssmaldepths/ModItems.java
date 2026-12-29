@@ -1,29 +1,76 @@
 package io.github.ahiltheCool.abyssmaldepths;
 
-import net.fabricmc.fabric.api.networking.v1.ClientboundPlayChannelEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.EquipmentAsset;
+import net.minecraft.world.item.equipment.EquipmentAssets;
 
+import java.util.Map;
 import java.util.function.Function;
 
 public class ModItems {
-    public static<T extends Item> T register(String name, Function<Item.Properties, T> itemFactory, Item.Properties setting){
+    public static <T extends Item> T register(String name, Function<Item.Properties, T> itemFactory, Item.Properties setting) {
         ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("abyssmaldepths", name));
         T item = itemFactory.apply(setting.setId(itemKey));
-
         Registry.register(BuiltInRegistries.ITEM, itemKey, item);
-
         return item;
-
     }
 
-    public static final Item elder_Spike = register("elder_spike", Item::new, new Item.Properties());
+    public static final ResourceKey<EquipmentAsset> SHARKBONE_ASSET = ResourceKey.create(
+            EquipmentAssets.ROOT_ID,
+            Identifier.fromNamespaceAndPath("abyssmaldepths", "sharkbone")
+    );
 
-    public static void initialize(){
+    public static final ArmorMaterial SHARKBONE_MATERIAL = new ArmorMaterial(
+            33,
+            Map.of(
+                    ArmorType.BOOTS, 3,
+                    ArmorType.LEGGINGS, 6,
+                    ArmorType.CHESTPLATE, 8,
+                    ArmorType.HELMET, 3,
+                    ArmorType.BODY, 11
+            ),
+            10,
+            SoundEvents.ARMOR_EQUIP_DIAMOND,
+            2.0F,
+            0.0F,
+            ItemTags.REPAIRS_DIAMOND_ARMOR,
+            SHARKBONE_ASSET
+    );
 
+    private static Item.Properties sharkboneProps(ArmorType type, double bubbles) {
+        EquipmentSlotGroup slot = EquipmentSlotGroup.bySlot(type.getSlot());
+        ItemAttributeModifiers attrs = SHARKBONE_MATERIAL.createAttributes(type)
+                .withModifierAdded(
+                        Attributes.OXYGEN_BONUS,
+                        new AttributeModifier(
+                                Identifier.fromNamespaceAndPath("abyssmaldepths", "oxygen_" + type.getName()),
+                                bubbles,
+                                AttributeModifier.Operation.ADD_VALUE
+                        ),
+                        slot
+                );
+        return new Item.Properties().humanoidArmor(SHARKBONE_MATERIAL, type).attributes(attrs);
+    }
+
+    public static final Item elder_spike = register("elder_spike", Item::new, new Item.Properties());
+    public static final Item SHARKBONE_HELMET = register("sharkbone_helmet", SharkboneArmorItem::new, sharkboneProps(ArmorType.HELMET, 2.0));
+    public static final Item SHARKBONE_CHESTPLATE = register("sharkbone_chestplate", SharkboneArmorItem::new, sharkboneProps(ArmorType.CHESTPLATE, 3.0));
+    public static final Item SHARKBONE_LEGGINGS = register("sharkbone_leggings", SharkboneArmorItem::new, sharkboneProps(ArmorType.LEGGINGS, 3.0));
+    public static final Item SHARKBONE_BOOTS = register("sharkbone_boots", SharkboneArmorItem::new, sharkboneProps(ArmorType.BOOTS, 2.0));
+
+    public static void initialize() {
     }
 }

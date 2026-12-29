@@ -61,7 +61,7 @@ public class Main implements ModInitializer {
             if (source.isBuiltin() && guardianLootTable.equals(key)) {
                 LootPool.Builder pool = LootPool.lootPool()
                         .add(LootItem.lootTableItem(ModItems.guardian_spike))
-                        .when(LootItemRandomChanceCondition.randomChance(0.33F));
+                        .when(LootItemRandomChanceCondition.randomChance(1F));
 
                 tableBuilder.withPool(pool);
             }

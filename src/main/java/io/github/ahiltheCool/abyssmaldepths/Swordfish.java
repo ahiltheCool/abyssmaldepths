@@ -60,7 +60,7 @@ public class Swordfish extends EntityModel<EntityRenderState> {
 						.texOffs(24, 57).addBox(-1.0F, -4.0F, 4.0F, 1.0F, 1.0F, 11.0F)
 						.texOffs(48, 57).addBox(-1.0F, -3.0F, 3.0F, 1.0F, 1.0F, 11.0F)
 						.texOffs(0, 64).addBox(-1.0F, -2.0F, 2.0F, 1.0F, 1.0F, 11.0F),
-				PartPose.offset(0.0F, 21.0F, -7.0F));
+				PartPose.offset(4.0F, 21.0F, -7.0F));
 
 		partdefinition.addOrReplaceChild("fins2",
 				CubeListBuilder.create()
@@ -68,21 +68,21 @@ public class Swordfish extends EntityModel<EntityRenderState> {
 						.texOffs(64, 12).addBox(-1.0F, -4.0F, 4.0F, 1.0F, 1.0F, 11.0F)
 						.texOffs(64, 24).addBox(-1.0F, -3.0F, 3.0F, 1.0F, 1.0F, 11.0F)
 						.texOffs(24, 69).addBox(-1.0F, -2.0F, 2.0F, 1.0F, 1.0F, 11.0F),
-				PartPose.offset(0.0F, 21.0F, -7.0F));
+				PartPose.offset(-4.0F, 21.0F, -7.0F));
 
 		PartDefinition back = partdefinition.addOrReplaceChild("back",
 				CubeListBuilder.create(),
-				PartPose.offset(0.0F, 24.0F, 27.0F));
+				PartPose.offset(12.0F, 24.0F, 27.0F));
 
 		back.addOrReplaceChild("cube_r1",
 				CubeListBuilder.create()
-						.texOffs(40, 12).addBox(-2.0F, -7.0F, 15.0F, 11.0F, 4.0F, 1.0F),
-				PartPose.offsetAndRotation(0.0F, 0.0F, -19.0F, 0.0F, -0.9163F, 0.0F));
+						.texOffs(10, 12).addBox(-2.0F, -7.0F, 15.0F, 11.0F, 4.0F, 1.0F),
+				PartPose.offsetAndRotation(0.0F, 0.0F, -21.0F, 0.0F, -0.9163F, 0.0F));
 
 		back.addOrReplaceChild("cube_r2",
 				CubeListBuilder.create()
 						.texOffs(64, 36).addBox(-1.0F, -7.0F, 15.0F, 10.0F, 4.0F, 1.0F),
-				PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, -2.2253F, 0.0F));
+				PartPose.offsetAndRotation(0.0F, 0.0F, -2.0F, 0.0F, -2.2253F, 0.0F));
 
 		return LayerDefinition.create(meshdefinition, 128, 128);
 	}

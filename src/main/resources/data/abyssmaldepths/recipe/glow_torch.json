@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "G",
+    "E"
+  ],
+  "key": {
+    "G": "abyssmaldepths:glow_crystal",
+    "E": "abyssmaldepths:guardian_spike"
+  },
+  "result": {
+    "id": "abyssmaldepths:glow_torch",
+    "count": 4
+  }
+}

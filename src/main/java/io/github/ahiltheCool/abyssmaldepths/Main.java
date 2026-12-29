@@ -26,6 +26,7 @@ public class Main implements ModInitializer {
     @Override
     public void onInitialize() {
         ModItems.initialize();
+        ModBlocks.initialize();
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS)
                 .register(creativeTab -> {
@@ -45,8 +46,9 @@ public class Main implements ModInitializer {
                 });
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS)
-                .register(creativeTab -> creativeTab.accept(ModItems.glow_torch));
-
+                .register(creativeTab ->
+                        creativeTab.accept(ModBlocks.glow_torch.asItem())
+                );
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
                 boolean wearingSharkbone = false;

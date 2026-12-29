@@ -26,6 +26,7 @@ public class ModItems {
     public static final Item guardian_Spike = register("guardian_spike", Item::new, new Item.Properties());
     public static final Item glow_Torch = register("glow_torch", Item::new, new Item.Properties());
     public static final Item glow_Crystal = register("glow_crystal", Item::new, new Item.Properties());
+    public static final Item Key = register("key", Item::new, new Item.Properties());
 
 
 

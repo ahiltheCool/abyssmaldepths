@@ -66,6 +66,12 @@ public class ModItems {
     }
 
     public static final Item elder_spike = register("elder_spike", Item::new, new Item.Properties());
+    public static final Item elder_helm = register("elder_helm", Item::new, new Item.Properties());
+    public static final Item guardian_spike = register("guardian_spike", Item::new, new Item.Properties());
+    public static final Item glow_torch = register("glow_torch", Item::new, new Item.Properties());
+    public static final Item glow_crystal = register("glow_crystal", Item::new, new Item.Properties());
+    public static final Item key = register("key", Item::new, new Item.Properties());
+
     public static final Item SHARKBONE_HELMET = register("sharkbone_helmet", SharkboneArmorItem::new, sharkboneProps(ArmorType.HELMET, 2.0));
     public static final Item SHARKBONE_CHESTPLATE = register("sharkbone_chestplate", SharkboneArmorItem::new, sharkboneProps(ArmorType.CHESTPLATE, 3.0));
     public static final Item SHARKBONE_LEGGINGS = register("sharkbone_leggings", SharkboneArmorItem::new, sharkboneProps(ArmorType.LEGGINGS, 3.0));

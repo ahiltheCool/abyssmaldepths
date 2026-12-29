@@ -42,12 +42,11 @@ public class Main implements ModInitializer {
         ModItems.initialize();
         ModBlocks.initialize();
         ModEntityTypes.initialize();
-
-        ResourceKey<LootTable> guardianLootTable =
-                ResourceKey.create(
-                        Registries.LOOT_TABLE,
-                        Identifier.fromNamespaceAndPath("minecraft", "entities/guardian")
-                );
+        ModEntities.initialize();
+        ResourceKey<LootTable> guardianLootTable = ResourceKey.create(
+                Registries.LOOT_TABLE,
+                Identifier.fromNamespaceAndPath("minecraft", "entities/guardian")
+        );
 
         ResourceKey<LootTable> elderGuardianLootTable =
                 ResourceKey.create(

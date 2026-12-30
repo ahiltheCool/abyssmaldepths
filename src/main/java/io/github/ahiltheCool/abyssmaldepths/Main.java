@@ -16,6 +16,7 @@ import net.minecraft.server.level.ServerPlayer;
 
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -24,6 +25,10 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.level.levelgen.Heightmap;
 
 public class Main implements ModInitializer {
 
@@ -43,6 +48,21 @@ public class Main implements ModInitializer {
         ModBlocks.initialize();
         ModEntityTypes.initialize();
         ModEntities.initialize();
+
+
+
+        SpawnPlacements.register(
+                ModEntityTypes.SWORDFISH,
+                SpawnPlacementTypes.IN_WATER,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                (type, world, reason, pos, random) ->
+                        pos.getY() >= 110
+                                && pos.getY() <= 189
+                                && world.getFluidState(pos).is(FluidTags.WATER)
+                                && world.getFluidState(pos.above()).is(FluidTags.WATER)
+                                && world.getFluidState(pos.below()).is(FluidTags.WATER)
+        );
+
         ResourceKey<LootTable> guardianLootTable = ResourceKey.create(
                 Registries.LOOT_TABLE,
                 Identifier.fromNamespaceAndPath("minecraft", "entities/guardian")

@@ -10,15 +10,14 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.EquipmentAssets;
-import net.minecraft.world.food.FoodProperties;
-//import net.minecraft.world.item.component.Consumable;
-import net.minecraft.world.item.component.Consumables;
 import java.util.Map;
 import java.util.function.Function;
 
@@ -51,6 +50,7 @@ public class ModItems {
             ItemTags.REPAIRS_DIAMOND_ARMOR,
             SHARKBONE_ASSET
     );
+
     public static final Item RAW_FISH = register(
             "raw_fish",
             Item::new,
@@ -74,6 +74,7 @@ public class ModItems {
                     Consumables.defaultFood().build()
             )
     );
+
     private static Item.Properties sharkboneProps(ArmorType type, double bubbles) {
         EquipmentSlotGroup slot = EquipmentSlotGroup.bySlot(type.getSlot());
         ItemAttributeModifiers attrs = SHARKBONE_MATERIAL.createAttributes(type)
@@ -86,8 +87,9 @@ public class ModItems {
                         ),
                         slot
                 );
-        return new Item.Properties().humanoidArmor(SHARKBONE_MATERIAL, type).attributes(attrs);
+        return new Item.Properties().humanoidArmor(SHARKBONE_MATERIAL, type).attributes(attrs).enchantable(15);
     }
+
     public static final ResourceKey<EquipmentAsset> ELDER_HELM_ASSET =
             ResourceKey.create(
                     EquipmentAssets.ROOT_ID,
@@ -114,9 +116,10 @@ public class ModItems {
             new Item.Properties()
                     .humanoidArmor(ELDER_HELM_MATERIAL, ArmorType.HELMET)
                     .attributes(ELDER_HELM_MATERIAL.createAttributes(ArmorType.HELMET))
+                    .enchantable(15)
     );
-    public static final Item elder_spike = register("elder_spike", Item::new, new Item.Properties());
 
+    public static final Item elder_spike = register("elder_spike", Item::new, new Item.Properties());
     public static final Item guardian_spike = register("guardian_spike", Item::new, new Item.Properties());
     public static final Item glow_crystal = register("glow_crystal", Item::new, new Item.Properties());
     public static final Item key = register("key", Item::new, new Item.Properties());

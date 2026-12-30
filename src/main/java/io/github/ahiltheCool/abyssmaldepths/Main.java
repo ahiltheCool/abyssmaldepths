@@ -44,12 +44,14 @@ public class Main implements ModInitializer {
     @Override
     public void onInitialize() {
 
+
         ModItems.initialize();
         ModBlocks.initialize();
         ModEntityTypes.initialize();
         ModEntities.initialize();
 
-
+        ModPortal.initialize();
+        PortalFrame.initialize();
 
         SpawnPlacements.register(
                 ModEntityTypes.SWORDFISH,

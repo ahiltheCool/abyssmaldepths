@@ -26,7 +26,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 public class PoseidonEntity extends Monster {
-	private static final double AGGRO_RANGE = 60.0;
+	private static final double AGGRO_RANGE = 50.0;
 
 	private static final int NONE = 0, STAB = 1, SLAM = 2, ROAR = 3;
 	// ticks, indexed by attack id (20 ticks = 1 second). These match the animations.
@@ -56,13 +56,12 @@ public class PoseidonEntity extends Monster {
 
 	public PoseidonEntity(EntityType<? extends PoseidonEntity> type, Level level) {
 		super(type, level);
-		this.setNoGravity(true);
 		this.xpReward = 500;
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
 		return Monster.createMonsterAttributes()
-				.add(Attributes.MAX_HEALTH, 800.0)
+				.add(Attributes.MAX_HEALTH, 400.0)
 				.add(Attributes.ARMOR, 8.0)
 				.add(Attributes.FOLLOW_RANGE, AGGRO_RANGE)
 				.add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
@@ -105,6 +104,8 @@ public class PoseidonEntity extends Monster {
 	@Override
 	protected void customServerAiStep(ServerLevel level) {
 		super.customServerAiStep(level);
+		// floats in water, falls on land
+		this.setNoGravity(this.isInWater());
 		this.bossBar.setProgress(this.getHealth() / this.getMaxHealth());
 
 		Player target = this.findTarget(level);
@@ -117,8 +118,10 @@ public class PoseidonEntity extends Monster {
 		if (target == null) {
 			this.entityData.set(ATTACK, NONE);
 			this.entityData.set(SWIM_CHASE, false);
-			// hover in place with a gentle bob
-			this.setDeltaMovement(0, Math.sin(this.tickCount * 0.1) * 0.02, 0);
+			// gentle bob, only in water
+			if (this.isInWater()) {
+				this.setDeltaMovement(0, Math.sin(this.tickCount * 0.1) * 0.02, 0);
+			}
 			return;
 		}
 
@@ -130,7 +133,8 @@ public class PoseidonEntity extends Monster {
 		double height = target.getY() - this.getY();
 
 		if (attack != NONE) {
-			this.setDeltaMovement(this.getDeltaMovement().scale(0.5));
+			// slow down, but don't slow the fall on land
+			this.setDeltaMovement(this.getDeltaMovement().multiply(0.5, this.isInWater() ? 0.5 : 1.0, 0.5));
 			this.attackTicks++;
 			if (this.attackTicks == HIT_TICK[attack]) this.strike(level, attack, target);
 			if (this.attackTicks >= LENGTH[attack]) {
@@ -194,8 +198,15 @@ public class PoseidonEntity extends Monster {
 	private int stuckTicks;
 
 	private void chase(Player target, double dx, double dz, double flat) {
+		// more than 30 blocks behind: teleport to the player if there is room
+		if (this.distanceTo(target) > AGGRO_RANGE
+				&& this.level().noCollision(this, this.getBoundingBox().move(target.position().subtract(this.position())))) {
+			this.teleportTo(target.getX(), target.getY(), target.getZ());
+			return;
+		}
+
 		boolean inWater = this.isInWater();
-		double speed = inWater ? 0.45 : 0.35;
+		double speed = inWater ? 0.2 : 0.35;
 		// same height as the player, so the trident lines up
 		double goalY = target.getY();
 		if (target.isInWater()) goalY = this.submergedY(target, goalY);
@@ -205,12 +216,16 @@ public class PoseidonEntity extends Monster {
 			vx = dx / flat * speed;
 			vz = dz / flat * speed;
 		}
-		double vy = Math.max(-speed, Math.min(speed, (goalY - this.getY()) * 0.1));
+		// swims up and down in water, lets gravity work on land
+		double vy = inWater
+				? Math.max(-speed, Math.min(speed, (goalY - this.getY()) * 0.1))
+				: this.getDeltaMovement().y;
 		// rise over walls
 		if (this.horizontalCollision) vy = speed;
 
 		this.setDeltaMovement(vx, vy, vz);
-		this.entityData.set(SWIM_CHASE, this.isWaterChase(target));
+		// swim animation only when he is in the water himself
+		this.entityData.set(SWIM_CHASE, inWater && this.distanceTo(target) > 5.0F);
 
 		// count how long he has been blocked
 		this.stuckTicks = (this.horizontalCollision && flat > 5.0) ? this.stuckTicks + 1 : 0;
@@ -262,6 +277,12 @@ public class PoseidonEntity extends Monster {
 	}
 
 	private Player findTarget(ServerLevel level) {
+		// once he is after someone, he doesn't give up
+		if (this.getTarget() instanceof ServerPlayer current && current.level() == level
+				&& current.isAlive() && !current.isCreative() && !current.isSpectator()) {
+			return current;
+		}
+
 		Player best = null;
 		double bestDistance = AGGRO_RANGE * AGGRO_RANGE;
 		for (ServerPlayer player : level.players()) {

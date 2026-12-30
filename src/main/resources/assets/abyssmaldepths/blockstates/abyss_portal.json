@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "axis=x": { "model": "abyssmaldepths:block/abyss_portal_ns" },
+    "axis=z": { "model": "abyssmaldepths:block/abyss_portal_ew" }
+  }
+}

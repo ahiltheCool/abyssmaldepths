@@ -1,0 +1,277 @@
+package io.github.ahiltheCool.abyssmaldepths;
+
+import java.util.UUID;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.BossEvent;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.entity.AnimationState;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+public class PoseidonEntity extends Monster {
+	private static final double AGGRO_RANGE = 60.0;
+
+	private static final int NONE = 0, STAB = 1, SLAM = 2, ROAR = 3;
+	// ticks, indexed by attack id (20 ticks = 1 second). These match the animations.
+	private static final int[] LENGTH = {0, 24, 36, 40};
+	private static final int[] HIT_TICK = {0, 11, 22, 10};
+
+	private static final EntityDataAccessor<Integer> ATTACK =
+			SynchedEntityData.defineId(PoseidonEntity.class, EntityDataSerializers.INT);
+	private static final EntityDataAccessor<Boolean> SWIM_CHASE =
+			SynchedEntityData.defineId(PoseidonEntity.class, EntityDataSerializers.BOOLEAN);
+
+	private static final ResourceKey<DamageType> DAMAGE = ResourceKey.create(
+			Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath("abyssmaldepths", "poseidon"));
+
+	public final AnimationState stab = new AnimationState();
+	public final AnimationState slam = new AnimationState();
+	public final AnimationState roar = new AnimationState();
+	public final AnimationState swim = new AnimationState();
+	public final AnimationState hover = new AnimationState();
+
+	private final ServerBossEvent bossBar = new ServerBossEvent(UUID.randomUUID(),
+			Component.translatable("entity.abyssmaldepths.poseidon"),
+			BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.PROGRESS);
+
+	private int attackTicks;
+	private int cooldown = 40;
+
+	public PoseidonEntity(EntityType<? extends PoseidonEntity> type, Level level) {
+		super(type, level);
+		this.setNoGravity(true);
+		this.xpReward = 500;
+	}
+
+	public static AttributeSupplier.Builder createAttributes() {
+		return Monster.createMonsterAttributes()
+				.add(Attributes.MAX_HEALTH, 500.0)
+				.add(Attributes.ARMOR, 8.0)
+				.add(Attributes.FOLLOW_RANGE, AGGRO_RANGE)
+				.add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+				.add(Attributes.FALL_DAMAGE_MULTIPLIER, 0.0);
+	}
+
+	@Override
+	protected void defineSynchedData(SynchedEntityData.Builder builder) {
+		super.defineSynchedData(builder);
+		builder.define(ATTACK, NONE);
+		builder.define(SWIM_CHASE, false);
+	}
+
+	// ---------- animations (client) ----------
+
+	@Override
+	public void onSyncedDataUpdated(EntityDataAccessor<?> data) {
+		super.onSyncedDataUpdated(data);
+		if (ATTACK.equals(data)) {
+			int attack = this.entityData.get(ATTACK);
+			this.stab.animateWhen(attack == STAB, this.tickCount);
+			this.slam.animateWhen(attack == SLAM, this.tickCount);
+			this.roar.animateWhen(attack == ROAR, this.tickCount);
+		}
+	}
+
+	@Override
+	public void tick() {
+		super.tick();
+		if (this.level().isClientSide()) {
+			boolean attacking = this.entityData.get(ATTACK) != NONE;
+			boolean swimming = this.entityData.get(SWIM_CHASE);
+			this.swim.animateWhen(!attacking && swimming, this.tickCount);
+			this.hover.animateWhen(!attacking && !swimming, this.tickCount);
+		}
+	}
+
+	// ---------- brain (server) ----------
+
+	@Override
+	protected void customServerAiStep(ServerLevel level) {
+		super.customServerAiStep(level);
+		this.bossBar.setProgress(this.getHealth() / this.getMaxHealth());
+
+		Player target = this.findTarget(level);
+		this.setTarget(target);
+		if (this.cooldown > 0) this.cooldown--;
+
+		int attack = this.entityData.get(ATTACK);
+
+		if (target == null) {
+			this.entityData.set(ATTACK, NONE);
+			this.entityData.set(SWIM_CHASE, false);
+			// hover in place with a gentle bob
+			this.setDeltaMovement(0, Math.sin(this.tickCount * 0.1) * 0.02, 0);
+			return;
+		}
+
+		// keeps turning during the wind-up, then commits, so the stab can be dodged
+		if (attack == NONE || this.attackTicks < 8) this.face(target, attack);
+		double dx = target.getX() - this.getX();
+		double dz = target.getZ() - this.getZ();
+		double flat = Math.sqrt(dx * dx + dz * dz);
+		double height = target.getY() - this.getY();
+
+		if (attack != NONE) {
+			this.setDeltaMovement(this.getDeltaMovement().scale(0.5));
+			this.attackTicks++;
+			if (this.attackTicks == HIT_TICK[attack]) this.strike(level, attack, target);
+			if (this.attackTicks >= LENGTH[attack]) {
+				this.entityData.set(ATTACK, NONE);
+				this.cooldown = this.getHealth() < this.getMaxHealth() / 2 ? 15 : 30;
+			}
+			return;
+		}
+
+		if (this.cooldown == 0) {
+			int choice = NONE;
+			if (flat >= 3 && flat <= 6.5 && Math.abs(height) <= 1.5) choice = STAB;
+			else if (flat <= 9 && Math.abs(height) <= 7) choice = SLAM;
+			else if (this.distanceTo(target) <= 24) choice = ROAR;
+			if (choice != NONE) {
+				this.attackTicks = 0;
+				this.entityData.set(SWIM_CHASE, false);
+				this.entityData.set(ATTACK, choice);
+				this.face(target, choice);
+				return;
+			}
+		}
+
+		this.chase(target, dx, dz, flat);
+	}
+
+	private void chase(Player target, double dx, double dz, double flat) {
+		boolean inWater = this.isInWater();
+		double speed = inWater ? 0.45 : 0.35;
+		// same height as the player, so the trident lines up
+		double goalY = target.getY();
+
+		double vx = 0, vz = 0;
+		if (flat > 5.0) {
+			vx = dx / flat * speed;
+			vz = dz / flat * speed;
+		}
+		double vy = Math.max(-speed, Math.min(speed, (goalY - this.getY()) * 0.1));
+		// rise over walls
+		if (this.horizontalCollision) vy = speed;
+
+		this.setDeltaMovement(vx, vy, vz);
+		this.entityData.set(SWIM_CHASE, inWater && flat > 5.0);
+	}
+
+	private void face(Player target, int attack) {
+		double dx = target.getX() - this.getX();
+		double dz = target.getZ() - this.getZ();
+		float yaw = (float) (Math.atan2(dz, dx) * 180.0 / Math.PI) - 90.0F;
+		// the trident is 1.44 blocks off centre, so turn until it lines up with the player
+		if (attack == STAB) {
+			double flat = Math.sqrt(dx * dx + dz * dz);
+			yaw += (float) Math.toDegrees(Math.asin(Math.min(0.9, 1.44 / Math.max(flat, 0.1))));
+		}
+		this.setYRot(yaw);
+		this.yBodyRot = yaw;
+		this.yHeadRot = yaw;
+	}
+
+	private Player findTarget(ServerLevel level) {
+		Player best = null;
+		double bestDistance = AGGRO_RANGE * AGGRO_RANGE;
+		for (ServerPlayer player : level.players()) {
+			if (!player.isAlive() || player.isCreative() || player.isSpectator()) continue;
+			double distance = this.distanceToSqr(player);
+			if (distance <= bestDistance) {
+				best = player;
+				bestDistance = distance;
+			}
+		}
+		return best;
+	}
+
+	// ---------- damage ----------
+
+	private void strike(ServerLevel level, int attack, Player target) {
+		Vec3 forward = Vec3.directionFromRotation(0, this.getYRot());
+
+		for (ServerPlayer player : level.players()) {
+			if (!player.isAlive() || player.isCreative() || player.isSpectator()) continue;
+
+			Vec3 to = new Vec3(player.getX() - this.getX(), 0, player.getZ() - this.getZ());
+			double flat = to.length();
+			double height = player.getY() - this.getY();
+			Vec3 away = flat < 0.01 ? forward : to.normalize();
+
+			switch (attack) {
+				case STAB -> {
+					if (this.tridentTouches(player, forward)) {
+						this.hit(level, player, 14.0F, forward.x, 0.3, forward.z);
+					}
+				}
+				case SLAM -> {
+					if (flat <= 10 && Math.abs(height) <= 8) {
+						this.hit(level, player, 12.0F, away.x * 0.6, 0.9, away.z * 0.6);
+					}
+				}
+				case ROAR -> {
+					if (this.distanceTo(player) <= 24 && this.hasLineOfSight(player)) {
+						this.hit(level, player, 8.0F, away.x * 1.8, 0.4, away.z * 1.8);
+					}
+				}
+			}
+		}
+	}
+
+	// where the trident is at the moment of the stab, matching the animation
+	private boolean tridentTouches(Player player, Vec3 forward) {
+		Vec3 left = new Vec3(forward.z, 0, -forward.x);
+		Vec3 hand = this.position()
+				.add(forward.scale(1.14))
+				.add(left.scale(1.44))
+				.add(0, 2.5, 0);
+		Vec3 tip = hand.add(forward.scale(5.72)).add(0, -1.53, 0);
+		AABB body = player.getBoundingBox().inflate(0.35);
+		return body.contains(hand) || body.clip(hand, tip).isPresent();
+	}
+
+	private void hit(ServerLevel level, ServerPlayer player, float amount, double x, double y, double z) {
+		DamageSource source = new DamageSource(
+				level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(DAMAGE), this);
+		if (player.hurtServer(level, source, amount)) {
+			player.push(x, y, z);
+			player.hurtMarked = true; // sends the knockback to the client
+		}
+	}
+
+	// ---------- boss bar ----------
+
+	@Override
+	public void startSeenByPlayer(ServerPlayer player) {
+		super.startSeenByPlayer(player);
+		this.bossBar.addPlayer(player);
+	}
+
+	@Override
+	public void stopSeenByPlayer(ServerPlayer player) {
+		super.stopSeenByPlayer(player);
+		this.bossBar.removePlayer(player);
+	}
+
+	@Override
+	public boolean removeWhenFarAway(double distance) {
+		return false;
+	}
+}

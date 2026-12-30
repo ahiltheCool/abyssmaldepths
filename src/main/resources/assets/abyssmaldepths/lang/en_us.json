@@ -1,4 +1,6 @@
 {
+  "entity.abyssaldepths.poseidon": "Poseidon",
+  "death.attack.abyssmaldepths.poseidon": "%1$s was killed by Poseidon",
   "item.abyssmaldepths.elder_spike": "Elder Spike",
   "item.abyssmaldepths.sharkbone_helmet": "Sharkbone Helmet",
   "item.abyssmaldepths.sharkbone_chestplate": "Sharkbone Chestplate",
@@ -17,5 +19,7 @@
   "item.abyssmaldepths.glow_crystal": "Glow Crystal",
   "item.abyssmaldepths.key": "Guardian Key",
   "item.abyssmaldepths.shark_bone": "Shark Bone"
+
+
 
 }

@@ -18,7 +18,13 @@ public class PortalFrame {
             BlockPos inside = hit.getBlockPos().relative(hit.getDirection());
             boolean lit = tryLight(level, inside, Direction.EAST, Direction.Axis.X)
                     || tryLight(level, inside, Direction.SOUTH, Direction.Axis.Z);
-            return lit ? InteractionResult.SUCCESS : InteractionResult.PASS;
+            if (!lit) return InteractionResult.PASS;
+
+            // use up 1 of the key's 3 uses
+            if (!level.isClientSide()) {
+                player.getItemInHand(hand).hurtAndBreak(1, player, hand);
+            }
+            return InteractionResult.SUCCESS;
         });
     }
 
@@ -34,6 +40,7 @@ public class PortalFrame {
     private static boolean tryLight(Level level, BlockPos start, Direction right, Direction.Axis axis) {
         if (!isEmpty(level, start)) return false;
 
+        // find the bottom corner of the inside
         BlockPos corner = start;
         for (int i = 0; i < 21 && isEmpty(level, corner.below()); i++) corner = corner.below();
         for (int i = 0; i < 21 && isEmpty(level, corner.relative(right.getOpposite())); i++) {

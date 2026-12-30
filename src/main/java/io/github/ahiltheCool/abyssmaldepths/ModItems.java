@@ -119,7 +119,7 @@ public class ModItems {
 
     public static final Item guardian_spike = register("guardian_spike", Item::new, new Item.Properties());
     public static final Item glow_crystal = register("glow_crystal", Item::new, new Item.Properties());
-    public static final Item key = register("key", Item::new, new Item.Properties());
+    public static final Item key = register("key", Item::new, new Item.Properties().durability(3));
     public static final Item shark_Bone = register("shark_bone", Item::new, new Item.Properties());
     public static final Item DIVINE_TRIDENT = register("divine_trident", DivineTridentItem::new, DivineTridentItem.properties());
 

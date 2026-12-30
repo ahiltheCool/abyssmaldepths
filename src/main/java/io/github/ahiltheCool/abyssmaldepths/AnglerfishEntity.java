@@ -10,6 +10,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.server.level.ServerLevel;
 public class AnglerfishEntity extends WaterAnimal {
 
     public AnglerfishEntity(EntityType<? extends AnglerfishEntity> type, Level level) {
@@ -22,7 +23,21 @@ public class AnglerfishEntity extends WaterAnimal {
                 .add(Attributes.MOVEMENT_SPEED, 0.2)
                 .add(Attributes.WATER_MOVEMENT_EFFICIENCY, 1.0);
     }
+    @Override
+    public void tick() {
+        super.tick();
 
+        if (!this.level().isClientSide()
+                && !this.isInWater()
+                && this.tickCount % 20 == 0) {
+
+            this.hurtServer(
+                    (ServerLevel) this.level(),
+                    this.damageSources().drown(),
+                    2.0F
+            );
+        }
+    }
     @Override
     protected PathNavigation createNavigation(Level level) {
         WaterBoundPathNavigation navigation =

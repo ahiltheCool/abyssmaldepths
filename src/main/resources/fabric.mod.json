@@ -7,7 +7,6 @@
   "authors": [],
   "contact": {},
   "license": "MIT",
-  "icon": "assets/abyssmaldepths/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [
@@ -15,7 +14,8 @@
     ],
     "client": [
       "io.github.ahiltheCool.abyssmaldepths.ElderHelmetClient",
-      "io.github.ahiltheCool.abyssmaldepths.ModEntityClient"
+      "io.github.ahiltheCool.abyssmaldepths.ModEntityClient",
+      "io.github.ahiltheCool.abyssmaldepths.PoseidonClient"
     ]
   },
   "mixins": [

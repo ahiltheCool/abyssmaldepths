@@ -1,5 +1,5 @@
 {
-  "entity.abyssaldepths.poseidon": "Poseidon",
+  "entity.abyssmaldepths.poseidon": "Poseidon",
   "death.attack.abyssmaldepths.poseidon": "%1$s was killed by Poseidon",
   "item.abyssmaldepths.elder_spike": "Elder Spike",
   "item.abyssmaldepths.sharkbone_helmet": "Sharkbone Helmet",
@@ -10,13 +10,16 @@
   "item.abyssmaldepths.elder_helm": "Elder Helm",
   "item.abyssmaldepths.guardian_spike": "Guardian Spike",
   "item.abyssmaldepths.glow_torch": "Glow Torch",
+  "item.abyssmaldepths.cooked_fish": "Cooked Fish",
+  "item.abyssmaldepths.raw_fish": "Raw Fish",
   "block.abyssmaldepths.glow_torch": "Glow Torch",
   "entity.abyssmaldepths.swordfish": "Swordfish",
   "entity.abyssmaldepths.shark": "Shark",
   "entity.abyssmaldepths.anglerfish": "Anglerfish",
   "item.abyssmaldepths.glow_crystal": "Glow Crystal",
   "item.abyssmaldepths.key": "Guardian Key",
-  "item.abyssmaldepths.shark_bone": "Shark Bone"
+  "item.abyssmaldepths.shark_bone": "Shark Bone",
+  "item.abyssmaldepths.divine_trident": "Divine Trident"
 
 
 

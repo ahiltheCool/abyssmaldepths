@@ -16,7 +16,9 @@ import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.EquipmentAssets;
-
+import net.minecraft.world.food.FoodProperties;
+//import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.component.Consumables;
 import java.util.Map;
 import java.util.function.Function;
 
@@ -49,7 +51,29 @@ public class ModItems {
             ItemTags.REPAIRS_DIAMOND_ARMOR,
             SHARKBONE_ASSET
     );
+    public static final Item RAW_FISH = register(
+            "raw_fish",
+            Item::new,
+            new Item.Properties().food(
+                    new FoodProperties.Builder()
+                            .nutrition(3)
+                            .saturationModifier(0.3F)
+                            .build(),
+                    Consumables.defaultFood().build()
+            )
+    );
 
+    public static final Item COOKED_FISH = register(
+            "cooked_fish",
+            Item::new,
+            new Item.Properties().food(
+                    new FoodProperties.Builder()
+                            .nutrition(8)
+                            .saturationModifier(0.8F)
+                            .build(),
+                    Consumables.defaultFood().build()
+            )
+    );
     private static Item.Properties sharkboneProps(ArmorType type, double bubbles) {
         EquipmentSlotGroup slot = EquipmentSlotGroup.bySlot(type.getSlot());
         ItemAttributeModifiers attrs = SHARKBONE_MATERIAL.createAttributes(type)
@@ -97,7 +121,7 @@ public class ModItems {
     public static final Item glow_crystal = register("glow_crystal", Item::new, new Item.Properties());
     public static final Item key = register("key", Item::new, new Item.Properties());
     public static final Item shark_Bone = register("shark_bone", Item::new, new Item.Properties());
-
+    public static final Item DIVINE_TRIDENT = register("divine_trident", DivineTridentItem::new, DivineTridentItem.properties());
 
     public static final Item SHARKBONE_HELMET = register("sharkbone_helmet", SharkboneArmorItem::new, sharkboneProps(ArmorType.HELMET, 2.0));
     public static final Item SHARKBONE_CHESTPLATE = register("sharkbone_chestplate", SharkboneArmorItem::new, sharkboneProps(ArmorType.CHESTPLATE, 3.0));

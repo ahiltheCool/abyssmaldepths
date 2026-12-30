@@ -20,6 +20,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -61,7 +62,7 @@ public class PoseidonEntity extends Monster {
 
 	public static AttributeSupplier.Builder createAttributes() {
 		return Monster.createMonsterAttributes()
-				.add(Attributes.MAX_HEALTH, 500.0)
+				.add(Attributes.MAX_HEALTH, 800.0)
 				.add(Attributes.ARMOR, 8.0)
 				.add(Attributes.FOLLOW_RANGE, AGGRO_RANGE)
 				.add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
@@ -108,6 +109,7 @@ public class PoseidonEntity extends Monster {
 
 		Player target = this.findTarget(level);
 		this.setTarget(target);
+		this.summonHelpers(level, target);
 		if (this.cooldown > 0) this.cooldown--;
 
 		int attack = this.entityData.get(ATTACK);
@@ -142,7 +144,8 @@ public class PoseidonEntity extends Monster {
 			int choice = NONE;
 			if (flat >= 3 && flat <= 6.5 && Math.abs(height) <= 1.5) choice = STAB;
 			else if (flat <= 9 && Math.abs(height) <= 7) choice = SLAM;
-			else if (this.distanceTo(target) <= 24) choice = ROAR;
+				// while chasing you through water he swims instead of stopping to roar
+			else if (this.distanceTo(target) <= 12 && !this.isWaterChase(target)) choice = ROAR;
 			if (choice != NONE) {
 				this.attackTicks = 0;
 				this.entityData.set(SWIM_CHASE, false);
@@ -155,11 +158,47 @@ public class PoseidonEntity extends Monster {
 		this.chase(target, dx, dz, flat);
 	}
 
+	private int summonTimer;
+
+	private void summonHelpers(ServerLevel level, Player target) {
+		// only while fighting someone, at half health or lower
+		if (target == null || this.getHealth() > this.getMaxHealth() / 2) return;
+		if (++this.summonTimer < 140) return; // 140 ticks = 7 seconds
+		this.summonTimer = 0;
+
+		// stop at 12 nearby so the game doesn't lag
+		int nearby = level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,
+				this.getBoundingBox().inflate(32),
+				mob -> {
+					String id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).getPath();
+					return id.equals("shark") || id.equals("swordfish");
+				}).size();
+		if (nearby >= 12) return;
+
+		this.summonOne(level, target, "swordfish", 3);
+		this.summonOne(level, target, "shark", -3);
+	}
+
+	private void summonOne(ServerLevel level, Player target, String name, double offset) {
+		net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE
+				.getOptional(Identifier.fromNamespaceAndPath("abyssmaldepths", name))
+				.ifPresent(type -> {
+					var entity = type.create(level, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
+					if (entity == null) return;
+					entity.snapTo(this.getX() + offset, this.getY() + 1, this.getZ(), this.getYRot(), 0);
+					if (entity instanceof net.minecraft.world.entity.Mob mob) mob.setTarget(target);
+					level.addFreshEntity(entity);
+				});
+	}
+
+	private int stuckTicks;
+
 	private void chase(Player target, double dx, double dz, double flat) {
 		boolean inWater = this.isInWater();
 		double speed = inWater ? 0.45 : 0.35;
 		// same height as the player, so the trident lines up
 		double goalY = target.getY();
+		if (target.isInWater()) goalY = this.submergedY(target, goalY);
 
 		double vx = 0, vz = 0;
 		if (flat > 5.0) {
@@ -171,7 +210,41 @@ public class PoseidonEntity extends Monster {
 		if (this.horizontalCollision) vy = speed;
 
 		this.setDeltaMovement(vx, vy, vz);
-		this.entityData.set(SWIM_CHASE, inWater && flat > 5.0);
+		this.entityData.set(SWIM_CHASE, this.isWaterChase(target));
+
+		// count how long he has been blocked
+		this.stuckTicks = (this.horizontalCollision && flat > 5.0) ? this.stuckTicks + 1 : 0;
+
+		if (this.stuckTicks >= 40) { // 2 seconds
+			this.stuckTicks = 0;
+			// only teleport if there's room for him there
+			if (this.level().noCollision(this, this.getBoundingBox().move(target.position().subtract(this.position())))) {
+				this.teleportTo(target.getX(), target.getY(), target.getZ());
+			}
+		}
+	}
+
+	// sinks him fully underwater when the water is at least 7 blocks deep
+	private double submergedY(Player target, double normalY) {
+		net.minecraft.core.BlockPos.MutableBlockPos pos = target.blockPosition().mutable();
+
+		// go up to find the surface
+		while (this.level().getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER)) {
+			pos.move(0, 1, 0);
+		}
+		int surface = pos.getY();
+
+		// check that the 7 blocks under the surface are all water
+		for (int i = 1; i <= 7; i++) {
+			pos.setY(surface - i);
+			if (!this.level().getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER)) return normalY;
+		}
+
+		return Math.min(normalY, surface - 7.0);
+	}
+
+	private boolean isWaterChase(Player target) {
+		return (this.isInWater() || target.isInWater()) && this.distanceTo(target) > 5.0F;
 	}
 
 	private void face(Player target, int attack) {
@@ -205,6 +278,8 @@ public class PoseidonEntity extends Monster {
 	// ---------- damage ----------
 
 	private void strike(ServerLevel level, int attack, Player target) {
+		if (attack == ROAR) this.heal(5.0F); // regains 5 HP with each roar
+
 		Vec3 forward = Vec3.directionFromRotation(0, this.getYRot());
 
 		for (ServerPlayer player : level.players()) {
@@ -227,7 +302,7 @@ public class PoseidonEntity extends Monster {
 					}
 				}
 				case ROAR -> {
-					if (this.distanceTo(player) <= 24 && this.hasLineOfSight(player)) {
+					if (this.distanceTo(player) <= 12 && this.hasLineOfSight(player)) {
 						this.hit(level, player, 8.0F, away.x * 1.8, 0.4, away.z * 1.8);
 					}
 				}
@@ -254,6 +329,14 @@ public class PoseidonEntity extends Monster {
 			player.push(x, y, z);
 			player.hurtMarked = true; // sends the knockback to the client
 		}
+	}
+
+	// ---------- loot ----------
+
+	@Override
+	protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean recentlyHit) {
+		super.dropCustomDeathLoot(level, source, recentlyHit);
+		this.spawnAtLocation(level, new ItemStack(ModItems.DIVINE_TRIDENT));
 	}
 
 	// ---------- boss bar ----------

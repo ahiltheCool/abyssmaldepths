@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "S S",
+    "S S"
+  ],
+  "key": {
+    "S": "abyssmaldepths:shark_bone"
+  },
+  "result": {
+    "id": "abyssmaldepths:sharkbone_leggings",
+    "count": 1
+  }
+}

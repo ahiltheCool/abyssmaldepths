@@ -41,30 +41,27 @@
         "argument1": {
           "type": "minecraft:y_clamped_gradient",
           "from_y": -64,
-          "to_y": 205,
-          "from_value": 0.55,
-          "to_value": -1.85
+          "to_y": 204,
+          "from_value": 0.45,
+          "to_value": -1.35
         },
         "argument2": {
           "type": "minecraft:mul",
-          "argument1": 1.65,
+          "argument1": 1.45,
           "argument2": {
-            "type": "minecraft:square",
-            "argument": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:add",
-                "argument1": 0.43,
-                "argument2": {
-                  "type": "minecraft:noise",
-                  "noise": "minecraft:continentalness",
-                  "xz_scale": 0.95,
-                  "y_scale": 0.0
-                }
-              },
-              "min": 0.0,
-              "max": 1.0
-            }
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:add",
+              "argument1": 0.35,
+              "argument2": {
+                "type": "minecraft:noise",
+                "noise": "minecraft:continentalness",
+                "xz_scale": 0.85,
+                "y_scale": 0.0
+              }
+            },
+            "min": 0.0,
+            "max": 1.0
           }
         }
       },

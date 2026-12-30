@@ -4,8 +4,45 @@
     "type": "minecraft:noise",
     "settings": "abyssmaldepths:abyss_ocean",
     "biome_source": {
-      "type": "minecraft:fixed",
-      "biome": "abyssmaldepths:abyssal_expanse"
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "abyssmaldepths:abyssal_expanse",
+          "parameters": {
+            "temperature": 0.0,
+            "humidity": 0.0,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": [-1.0, 0.32],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "abyssmaldepths:abyssal_depths",
+          "parameters": {
+            "temperature": 0.0,
+            "humidity": 0.0,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": [0.32, 0.72],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "abyssmaldepths:island_lush_cavern",
+          "parameters": {
+            "temperature": 0.5,
+            "humidity": 0.8,
+            "continentalness": 0.5,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": [0.72, 2.0],
+            "offset": 0.0
+          }
+        }
+      ]
     }
   }
 }

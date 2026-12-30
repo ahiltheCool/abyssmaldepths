@@ -3,12 +3,13 @@
   "temperature": 0.8,
   "downfall": 0.4,
   "effects": {
-    "water_color": 661830,
-    "water_fog_color": 65794
+    "water_color": 1591680,
+    "water_fog_color": 334918
   },
   "attributes": {
     "minecraft:visual/sky_color": 1056045,
-    "minecraft:visual/fog_color": 396048
+    "minecraft:visual/fog_color": 396048,
+    "minecraft:visual/water_fog_end_distance": 48.0
   },
   "spawners": {
     "ambient": [],
@@ -79,13 +80,12 @@
     [],
     [],
     [
-      "minecraft:trees_flower_forest",
+      "minecraft:trees_plains",
       "abyssmaldepths:island_azalea_bush",
       "minecraft:patch_grass_plain",
       "minecraft:patch_pumpkin",
       "minecraft:patch_melon",
       "minecraft:warm_ocean_vegetation",
-      "minecraft:sea_pickle",
       "minecraft:seagrass_warm"
     ]
   ]

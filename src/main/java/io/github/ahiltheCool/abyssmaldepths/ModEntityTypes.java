@@ -1,4 +1,3 @@
-
 package io.github.ahiltheCool.abyssmaldepths;
 
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
@@ -41,7 +40,7 @@ public class ModEntityTypes {
                                     SharkEntity::new,
                                     MobCategory.WATER_CREATURE
                             )
-                            .sized(2.0F, 2.0F)
+                            .sized(2.6F, 1.35F)
                             .build(SHARK_KEY)
             );
     private static final ResourceKey<EntityType<?>> ANGLERFISH_KEY =
@@ -57,9 +56,10 @@ public class ModEntityTypes {
                                     AnglerfishEntity::new,
                                     MobCategory.WATER_CREATURE
                             )
-                            .sized(1.3F, 1.3F)
+                            .sized(1.0F, 1.0F)
                             .build(ANGLERFISH_KEY)
             );
+
     public static void initialize() {
         FabricDefaultAttributeRegistry.register(
                 SWORDFISH,

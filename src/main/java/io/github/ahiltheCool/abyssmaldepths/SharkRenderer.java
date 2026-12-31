@@ -1,4 +1,3 @@
-
 package io.github.ahiltheCool.abyssmaldepths;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -6,6 +5,7 @@ import com.mojang.math.Axis;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 
 public class SharkRenderer extends MobRenderer<
@@ -26,6 +26,11 @@ public class SharkRenderer extends MobRenderer<
                 new Shark(context.bakeLayer(Shark.LAYER_LOCATION)),
                 0.75F
         );
+    }
+
+    @Override
+    protected int getBlockLightLevel(SharkEntity entity, BlockPos pos) {
+        return Math.max(super.getBlockLightLevel(entity, pos), 7);
     }
 
     @Override

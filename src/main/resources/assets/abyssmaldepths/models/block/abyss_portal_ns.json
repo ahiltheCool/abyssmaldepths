@@ -1,0 +1,4 @@
+{
+  "parent": "minecraft:block/nether_portal_ns",
+  "textures": { "portal": "abyssmaldepths:block/abyss_portal", "particle": "abyssmaldepths:block/abyss_portal" }
+}

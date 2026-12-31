@@ -137,15 +137,15 @@ public class Main implements ModInitializer {
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             ServerLevel abyssLevel = server.getLevel(ABYSS_OCEAN_KEY);
             if (abyssLevel != null) {
-                if (!abyssLevel.isRaining() || !abyssLevel.isThundering()) {
-                    var weatherData = abyssLevel.getWeatherData();
-                    weatherData.setClearWeatherTime(0);
-                    weatherData.setRainTime(6000);
-                    weatherData.setThunderTime(6000);
-                    weatherData.setRaining(true);
-                    weatherData.setThundering(true);
-                }
+                var weatherData = abyssLevel.getWeatherData();
                 if (!abyssLevel.players().isEmpty()) {
+                    if (!abyssLevel.isRaining() || !abyssLevel.isThundering()) {
+                        weatherData.setClearWeatherTime(0);
+                        weatherData.setRainTime(6000);
+                        weatherData.setThunderTime(6000);
+                        weatherData.setRaining(true);
+                        weatherData.setThundering(true);
+                    }
                     nextLightningTicks--;
                     if (nextLightningTicks <= 0) {
                         RandomSource random = abyssLevel.getRandom();
@@ -167,6 +167,9 @@ public class Main implements ModInitializer {
                             }
                         }
                     }
+                } else if (abyssLevel.isRaining() || abyssLevel.isThundering()) {
+                    weatherData.setRaining(false);
+                    weatherData.setThundering(false);
                 }
             }
 

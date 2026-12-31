@@ -18,7 +18,14 @@
     "monster": [],
     "underground_water_creature": [],
     "water_ambient": [],
-    "water_creature": []
+    "water_creature": [
+      {
+        "type": "abyssmaldepths:anglerfish",
+        "weight": 12,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ]
   },
   "spawn_costs": {},
   "carvers": [],

@@ -3,6 +3,7 @@ package io.github.ahiltheCool.abyssmaldepths;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 
 public class SwordfishRenderer extends MobRenderer<
@@ -23,6 +24,11 @@ public class SwordfishRenderer extends MobRenderer<
                 new Swordfish(context.bakeLayer(Swordfish.LAYER_LOCATION)),
                 0.5F
         );
+    }
+
+    @Override
+    protected int getBlockLightLevel(SwordfishEntity entity, BlockPos pos) {
+        return Math.max(super.getBlockLightLevel(entity, pos), 7);
     }
 
     @Override

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": { "min": 4, "max": 8 },
+      "entries": [
+        { "type": "minecraft:empty", "weight": 30 },
+        { "type": "minecraft:item", "name": "minecraft:coal", "weight": 22,
+          "functions": [ { "function": "minecraft:set_count", "count": { "min": 2, "max": 6 } } ] },
+        { "type": "minecraft:item", "name": "abyssmaldepths:raw_fish", "weight": 18,
+          "functions": [ { "function": "minecraft:set_count", "count": { "min": 1, "max": 4 } } ] },
+        { "type": "minecraft:item", "name": "minecraft:fishing_rod", "weight": 14 },
+        { "type": "minecraft:item", "name": "abyssmaldepths:glow_crystal", "weight": 12 },
+        { "type": "minecraft:item", "name": "abyssmaldepths:guardian_spike", "weight": 10 },
+        { "type": "minecraft:item", "name": "abyssmaldepths:shark_bone", "weight": 8 },
+        { "type": "minecraft:item", "name": "abyssmaldepths:glow_torch", "weight": 6,
+          "functions": [ { "function": "minecraft:set_count", "count": { "min": 1, "max": 4 } } ] },
+        { "type": "minecraft:item", "name": "abyssmaldepths:elder_spike", "weight": 5 },
+        { "type": "minecraft:item", "name": "minecraft:diamond", "weight": 4 },
+        { "type": "minecraft:item", "name": "minecraft:diamond_helmet", "weight": 3 },
+        { "type": "minecraft:item", "name": "minecraft:diamond_chestplate", "weight": 2 },
+        { "type": "minecraft:item", "name": "abyssmaldepths:key", "weight": 1 }
+      ]
+    }
+  ]
+}

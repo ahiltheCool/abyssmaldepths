@@ -1,0 +1,7 @@
+{
+  "type": "abyssmaldepths:poseidon_colosseum",
+  "biomes": "abyssmaldepths:abyssal_expanse",
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin"
+}

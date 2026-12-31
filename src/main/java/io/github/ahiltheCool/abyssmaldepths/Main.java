@@ -28,6 +28,10 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.levelgen.structure.StructureType;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
@@ -57,6 +61,27 @@ public class Main implements ModInitializer {
                     new SharksCurseEffect()
             );
 
+    public static final Feature<NoneFeatureConfiguration> POSEIDON_COLOSSEUM_FEATURE =
+            Registry.register(
+                    BuiltInRegistries.FEATURE,
+                    Identifier.fromNamespaceAndPath(MOD_ID, "poseidon_colosseum"),
+                    new PoseidonColosseumFeature(NoneFeatureConfiguration.CODEC)
+            );
+
+    public static final StructurePieceType POSEIDON_COLOSSEUM_PIECE_TYPE =
+            Registry.register(
+                    BuiltInRegistries.STRUCTURE_PIECE,
+                    Identifier.fromNamespaceAndPath(MOD_ID, "poseidon_colosseum_piece"),
+                    (StructurePieceType) PoseidonColosseumStructure.Piece::new
+            );
+
+    public static final StructureType<PoseidonColosseumStructure> POSEIDON_COLOSSEUM_STRUCTURE_TYPE =
+            Registry.register(
+                    BuiltInRegistries.STRUCTURE_TYPE,
+                    Identifier.fromNamespaceAndPath(MOD_ID, "poseidon_colosseum"),
+                    () -> PoseidonColosseumStructure.CODEC
+            );
+
     @Override
     public void onInitialize() {
         ModItems.initialize();
@@ -74,6 +99,29 @@ public class Main implements ModInitializer {
                 (type, world, reason, pos, random) ->
                         pos.getY() >= 110
                                 && pos.getY() <= 189
+                                && world.getFluidState(pos).is(FluidTags.WATER)
+                                && world.getFluidState(pos.above()).is(FluidTags.WATER)
+                                && world.getFluidState(pos.below()).is(FluidTags.WATER)
+        );
+
+        SpawnPlacements.register(
+                ModEntityTypes.SHARK,
+                SpawnPlacementTypes.IN_WATER,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                (type, world, reason, pos, random) ->
+                        pos.getY() >= 90
+                                && pos.getY() <= 185
+                                && world.getFluidState(pos).is(FluidTags.WATER)
+                                && world.getFluidState(pos.above()).is(FluidTags.WATER)
+                                && world.getFluidState(pos.below()).is(FluidTags.WATER)
+        );
+
+        SpawnPlacements.register(
+                ModEntityTypes.ANGLERFISH,
+                SpawnPlacementTypes.IN_WATER,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                (type, world, reason, pos, random) ->
+                        pos.getY() <= 30
                                 && world.getFluidState(pos).is(FluidTags.WATER)
                                 && world.getFluidState(pos.above()).is(FluidTags.WATER)
                                 && world.getFluidState(pos.below()).is(FluidTags.WATER)
